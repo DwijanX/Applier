@@ -1,0 +1,30 @@
+name: Submit Application
+
+on:
+  push:
+    tags:
+      - "*"
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install script dependencies
+        run: pip install requests
+
+      - name: Run application
+        env:
+          EMAIL_SECRET: ${{ secrets.EMAIL_SECRET }}
+          NAME_SECRET: ${{ secrets.NAME_SECRET }}
+          RESUME_URL_SECRET: ${{ secrets.RESUME_URL_SECRET }}
+          SIGNING_SECRET: ${{ secrets.SIGNING_SECRET }}
+        run: python main.py
